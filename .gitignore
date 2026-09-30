@@ -16,3 +16,7 @@ media/launch-video/src/stills/
 media/launch-video/src/*.png
 media/launch-video/src/video-silent.mp4
 media/launch-video/src/soundtrack.wav
+
+# docs static export
+website/dist/
+website/export.zip

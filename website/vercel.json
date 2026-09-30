@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npx -y mint@4.2.952 export --output export.zip && python3 -m zipfile -e export.zip dist && rm -f export.zip dist/serve.js 'dist/Start Docs.bat' 'dist/Start Docs.command'",
+  "outputDirectory": "dist"
+}
