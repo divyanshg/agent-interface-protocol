@@ -1,5 +1,5 @@
 import { createMemoryStorage } from "agent-interface-protocol/server";
-import { createApplication } from "./server/application.ts";
+import { createApplication } from "./server/application.js";
 
 const handle = createApplication(createMemoryStorage());
 

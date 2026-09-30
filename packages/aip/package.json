@@ -4,13 +4,35 @@
   "description": "Let web pages describe their live state and actions to AI agents.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./react": "./src/react/index.ts",
-    "./vanilla": "./src/vanilla.ts",
-    "./server": "./src/server/index.ts",
-    "./vite": "./src/vite.ts"
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./src/react/index.ts",
+      "development": "./src/react/index.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./vanilla": {
+      "types": "./src/vanilla.ts",
+      "development": "./src/vanilla.ts",
+      "default": "./dist/vanilla.js"
+    },
+    "./server": {
+      "types": "./src/server/index.ts",
+      "development": "./src/server/index.ts",
+      "default": "./dist/server/index.js"
+    },
+    "./vite": {
+      "types": "./src/vite.ts",
+      "development": "./src/vite.ts",
+      "default": "./dist/vite.js"
+    }
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
@@ -36,5 +58,9 @@
     "typescript": "~6.0.2",
     "vite": "^8.3.0",
     "vitest": "^5.0.1"
-  }
+  },
+  "files": [
+    "dist",
+    "src"
+  ]
 }
