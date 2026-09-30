@@ -1,0 +1,72 @@
+---
+title: "Quickstart"
+description: "Run the reference demo and let an agent approve a request through AIP."
+---
+
+## Prerequisites
+
+- Node.js 22 and npm
+- An agent that can make authenticated HTTP `GET` and JSON `POST` requests (for example Claude Code, or `curl` by hand)
+
+## Run the demo
+
+<Steps>
+  <Step title="Clone and start">
+    ```bash
+    git clone https://github.com/divyansh-avyukt/agent-interface-protocol.git
+    cd agent-interface-protocol
+    npm install
+    npm run dev
+    ```
+  </Step>
+  <Step title="Open a page">
+    Open `http://localhost:5173/control-panel` (approval queue) or `/store` (shopping sandbox). The page's bridge connects automatically. Keep the tab open and active.
+  </Step>
+  <Step title="Copy the agent instructions">
+    The page shows a session token and ready-made instructions. Copy them to your agent. Anyone with the token controls that session, so share it only with an agent you trust.
+  </Step>
+  <Step title="Give the agent a task">
+    For example:
+
+    ```text
+    Use the provided session token for the entire task. If state.authenticated is false,
+    log in with username admin and password 12345, then read the manifest again.
+    Reject pending requests above $3,000, one at a time. Read fresh state before each
+    decision, invoke reject_request with the matching ID, and verify each result.
+    ```
+  </Step>
+  <Step title="Watch it happen">
+    Each action runs in your browser tab, through the same handler a button click would use. You'll see the queue change live.
+  </Step>
+</Steps>
+
+## Try it by hand
+
+```bash
+BASE="http://localhost:5173"
+TOKEN="PASTE-THE-TOKEN-FROM-YOUR-CONNECTED-TAB"
+
+curl -sS "$BASE/.well-known/agent-interface"
+curl -sS "$BASE/control-panel.toon" -H "Authorization: Bearer $TOKEN"
+
+curl -sS "$BASE/__aim/invoke" \
+  -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" \
+  -d '{"actionId":"login","input":{"username":"admin","password":"12345"}}'
+
+curl -sS "$BASE/__aim/invoke" \
+  -H 'Content-Type: application/json' -H "Authorization: Bearer $TOKEN" \
+  -d '{"actionId":"approve_request","input":"req-3"}'
+
+curl -sS "$BASE/control-panel.toon" -H "Authorization: Bearer $TOKEN"
+```
+
+<Tip>
+  Always re-read the manifest after an action. A `200` means the handler finished, not that the business outcome is what you wanted.
+</Tip>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Architecture" icon="sitemap" href="/learn/architecture">What just happened under the hood</Card>
+  <Card title="Add AIP to your app" icon="react" href="/develop/react">Expose your own actions</Card>
+</CardGroup>

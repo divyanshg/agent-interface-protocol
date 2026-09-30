@@ -1,0 +1,60 @@
+---
+title: "Discovery"
+description: "How agents find AIP pages on a site."
+---
+
+A site advertises AIP through public, cacheable documents. None of them contain session tokens or user state.
+
+## `/.well-known/agent-interface`
+
+```http
+GET /.well-known/agent-interface
+```
+
+```json
+{
+  "protocol": "AIP",
+  "version": "0.1-demo",
+  "title": "Agent Interface Demo",
+  "scope": "public_discovery_only",
+  "home": "https://example.com/",
+  "sitemap": {
+    "toon": "https://example.com/sitemap.toon",
+    "json": "https://example.com/sitemap.json",
+    "xml": "https://example.com/sitemap.xml"
+  },
+  "session_guidance": "Public manifests describe actions only. Open the chosen page...",
+  "pages": [
+    {
+      "url": "https://example.com/store",
+      "title": "Shopping store",
+      "description": "Search products, manage a cart and place simulated orders.",
+      "login_required": false,
+      "manifest": "https://example.com/store.toon",
+      "json": "https://example.com/store.json",
+      "browser_connection_required": true
+    }
+  ]
+}
+```
+
+<ResponseField name="protocol" type="string" required>Always `"AIP"`.</ResponseField>
+<ResponseField name="version" type="string" required>Protocol version.</ResponseField>
+<ResponseField name="pages" type="object[]" required>
+  Every agent-enabled page, with absolute `url`, `manifest` (TOON) and `json` URLs, `login_required`, and `browser_connection_required`.
+</ResponseField>
+<ResponseField name="session_guidance" type="string">Human-readable hints for agents on how to obtain a session.</ResponseField>
+
+## Other entry points
+
+| Path | Content |
+|---|---|
+| `/sitemap.json` | Same document as `/.well-known/agent-interface` |
+| `/sitemap.toon` | Same document, TOON-encoded |
+| `/sitemap.xml` | Standard XML sitemap of the home page and AIP pages |
+| `/robots.txt` | Points to the XML sitemap; disallows `/__aim/` |
+| `<link rel="agent-interface">` | In the HTML `<head>` of each page |
+
+All discovery endpoints accept `GET` and `HEAD` only and are served with `Cache-Control: public, max-age=60`. URLs are built from the request origin.
+
+<Note>`robots.txt` rules are crawler guidance, not authorization.</Note>

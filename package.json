@@ -1,0 +1,17 @@
+{
+  "name": "agent-interface-protocol-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "examples/*"],
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "npm run dev -w aip-demo",
+    "build": "npm run build -w aip-demo",
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck -w agent-interface-protocol",
+    "lint": "npm run lint -w aip-demo",
+    "docs": "cd website && npx mint dev"
+  }
+}

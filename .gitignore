@@ -1,0 +1,18 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env*
+.vercel
+.DS_Store
+*.log
+.mintlify
+
+# benchmark transcripts contain local session data
+examples/demo/benchmark/results/
+
+# launch-video render intermediates
+media/launch-video/src/stills/
+media/launch-video/src/*.png
+media/launch-video/src/video-silent.mp4
+media/launch-video/src/soundtrack.wav

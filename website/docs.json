@@ -1,0 +1,50 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Agent Interface Protocol",
+  "description": "An open protocol that lets websites describe their state and actions to AI agents, so agents act through declared actions instead of screen-scraping.",
+  "colors": {
+    "primary": "#6D28D9",
+    "light": "#A78BFA",
+    "dark": "#5B21B6"
+  },
+  "favicon": "/favicon.svg",
+  "navbar": {
+    "links": [
+      { "label": "GitHub", "href": "https://github.com/divyansh-avyukt/agent-interface-protocol" }
+    ]
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting started",
+        "pages": ["index", "quickstart"]
+      },
+      {
+        "group": "Learn",
+        "pages": ["learn/architecture", "learn/manifest", "learn/sessions", "learn/invocation"]
+      },
+      {
+        "group": "Develop",
+        "pages": ["develop/react", "develop/vanilla", "develop/deploy", "develop/agent-client", "develop/agent-setup"]
+      },
+      {
+        "group": "Specification",
+        "pages": ["specification/discovery", "specification/manifest-schema", "specification/http", "specification/errors"]
+      },
+      {
+        "group": "Security",
+        "pages": ["security"]
+      },
+      {
+        "group": "Community",
+        "pages": ["community/contributing", "community/benchmarks"]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/divyansh-avyukt/agent-interface-protocol"
+    }
+  }
+}

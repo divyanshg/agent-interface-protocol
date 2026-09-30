@@ -1,0 +1,2 @@
+
+Important: do NOT use the site's Agent Interface Protocol (AIP). Don't fetch /.well-known/agent-interface, the sitemap, any .toon or .json page manifests, or any /__aim/ endpoint. Use the store only through the browser, the way a human would: read the page, click, and type.

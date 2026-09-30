@@ -1,0 +1,57 @@
+---
+title: "Manifest schema"
+description: "Field reference for the Agent Interface Manifest."
+---
+
+Served at `GET <page>.json` (JSON) and `GET <page>.toon` (TOON). Both carry the same fields.
+
+## Top level
+
+<ResponseField name="protocol" type="string" required>`"AIP"`.</ResponseField>
+<ResponseField name="version" type="string" required>Protocol version, e.g. `"0.1-demo"`.</ResponseField>
+<ResponseField name="page" type="string" required>Pathname of this page, e.g. `"/store"`.</ResponseField>
+<ResponseField name="sitemap" type="string">Absolute URL of the site's agent sitemap.</ResponseField>
+<ResponseField name="state_scope" type="&quot;session&quot; | &quot;public_schema_only&quot;" required>
+  `session` when a valid token was supplied and the tab has synced. Otherwise `public_schema_only`, with empty `state`.
+</ResponseField>
+<ResponseField name="browser_connected" type="boolean" required>Whether the session's tab has sent a heartbeat in the last 15 seconds.</ResponseField>
+<ResponseField name="invoke_url" type="string" required>Absolute URL for `POST` invocations.</ResponseField>
+<ResponseField name="invoke_method" type="string" required>`"POST"`.</ResponseField>
+<ResponseField name="invoke_body" type="object">Template of the invocation body.</ResponseField>
+<ResponseField name="invoke_example" type="object">A complete valid body built from the first action.</ResponseField>
+<ResponseField name="invoke_requires_session_cookie" type="string">Cookie name (`aim_session`).</ResponseField>
+<ResponseField name="invoke_authorization_alternative" type="string">`"Authorization: Bearer <session token>"`.</ResponseField>
+<ResponseField name="state" type="object" required>Page-defined JSON state. Empty in public scope.</ResponseField>
+<ResponseField name="actions" type="Action[]" required>Actions available right now. Always includes `disconnect`.</ResponseField>
+
+## Action
+
+<ResponseField name="id" type="string" required>Non-empty identifier, used as `actionId`.</ResponseField>
+<ResponseField name="description" type="string" required>What the action does.</ResponseField>
+<ResponseField name="input_schema" type="StringSchema | ObjectSchema" required>Shape of `input`.</ResponseField>
+<ResponseField name="input_example" type="any" required>A value that passes `input_schema`.</ResponseField>
+<ResponseField name="consequential" type="boolean" required>Advisory flag: the action has real effects and should be confirmed with the user.</ResponseField>
+
+## Input schemas
+
+```ts
+interface StringInputSchema {
+  type: "string";
+  description: string;
+  minLength?: number;          // non-negative integer
+}
+
+interface ObjectInputSchema {
+  type: "object";
+  description: string;
+  properties: Record<string, StringInputSchema>;
+  required: string[];          // each must exist in properties
+  additionalProperties: false; // extra fields are rejected
+}
+```
+
+`0.1` is intentionally a small subset of JSON Schema: strings and flat objects of strings. Richer types are future work.
+
+## The `disconnect` action
+
+Every manifest lists `disconnect` (input `{}`). Invoking it revokes the session token and frees the tab. Use it to recover from a stuck session or page conflict.

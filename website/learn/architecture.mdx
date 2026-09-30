@@ -1,0 +1,48 @@
+---
+title: "Architecture"
+description: "How a page, the AIP bridge and an agent work together."
+---
+
+AIP has three participants:
+
+| Participant | Role |
+|---|---|
+| **Page** | A web page open in a human's browser. It registers state and action handlers, and executes invocations. |
+| **Bridge** | A small HTTP server on the same origin. It serves discovery and manifests, holds sessions, and queues invocations for the page. |
+| **Agent** | Any HTTP client. It reads manifests and invokes actions with a session token. |
+
+```mermaid
+sequenceDiagram
+    participant Agent
+    participant Bridge as Bridge (same origin)
+    participant Page as Page (browser tab)
+    Page->>Bridge: POST /__aim/session (cookie + token)
+    Page->>Bridge: POST /__aim/sync (state + actions)
+    loop every ~1.5s
+        Page->>Bridge: POST /__aim/poll (heartbeat)
+    end
+    Agent->>Bridge: GET /page.toon (Bearer token)
+    Bridge-->>Agent: manifest: state + actions
+    Agent->>Bridge: POST /__aim/invoke {actionId, input}
+    Bridge->>Bridge: validate input, queue invocation
+    Page->>Bridge: POST /__aim/poll
+    Bridge-->>Page: invocation
+    Page->>Page: run registered handler
+    Page->>Bridge: POST /__aim/invoke-result (result + new snapshot)
+    Bridge-->>Agent: 200 {ok, invocationId, result}
+    Agent->>Bridge: GET /page.toon (verify)
+```
+
+## Key design choices
+
+**Actions run in the browser, not on the server.** The bridge never reimplements business logic. It forwards the invocation to the handler the page registered, the same one a button click calls. That keeps the agent's view and the human's view identical, and means adding AIP to a page doesn't require a parallel API.
+
+**The manifest is live.** The page re-syncs its snapshot whenever registered state or actions change. A signed-out page only exposes `login`; after login it exposes the real actions. Agents should always read the manifest before acting.
+
+**One invocation at a time per session.** A second invocation while one is in flight gets `409`. This keeps ordering simple and predictable.
+
+**The human stays in the loop.** A session requires a live, visible browser tab. Closing the tab stops processing.
+
+## Serializations
+
+Every manifest is available as JSON (`/page.json`) and [TOON](https://github.com/toon-format/toon) (`/page.toon`). TOON is a compact, token-efficient encoding of the same data. It is a serialization, not a separate schema.

@@ -1,0 +1,35 @@
+---
+title: "Contributing"
+description: "How to get involved with AIP."
+---
+
+AIP is early. The most useful contributions right now:
+
+- **Try it on a real site** and report where the manifest or action model didn't fit.
+- **Agent clients**: adapters that let more agents speak AIP.
+- **Spec proposals**: richer input schemas, revision preconditions for atomic read-then-act, durable receipts.
+- **Storage backends**: a shared `Storage` implementation (Redis, Upstash, Durable Objects).
+
+## Repositories
+
+Everything lives in one repository, [divyansh-avyukt/agent-interface-protocol](https://github.com/divyansh-avyukt/agent-interface-protocol):
+
+| Path | What |
+|---|---|
+| `packages/aip` | The library, the `agent-interface-protocol` package |
+| `examples/demo` | Approval control panel and shopping store, plus the benchmark |
+| `website` | These docs |
+| `media` | The launch video and its source |
+
+```bash
+npm install
+npm test        # library + demo tests
+npm run dev     # demo at http://localhost:5173
+npm run docs    # this site at http://localhost:3000
+```
+
+Open an issue before large changes so we can agree on the direction.
+
+## Working on these docs
+
+The docs are built with [Mintlify](https://mintlify.com). Run `npm run docs` from the repo root.

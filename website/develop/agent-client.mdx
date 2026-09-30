@@ -1,0 +1,53 @@
+---
+title: "Build an agent client"
+description: "How an agent should detect, read and act on an AIP site."
+---
+
+Any HTTP client can speak AIP. This is the loop a well-behaved agent follows.
+
+<Steps>
+  <Step title="Detect AIP">
+    Check, in order:
+
+    1. `GET /.well-known/agent-interface`: JSON with `protocol: "AIP"` and a `pages[]` list.
+    2. `<link rel="agent-interface" href="...">` in the page `<head>`.
+    3. `GET /sitemap.toon` or `/sitemap.json`.
+
+    If none resolve, the site doesn't speak AIP. Fall back to browser automation.
+  </Step>
+  <Step title="Get a session token from the human">
+    Ask the human to open the page and copy the token from its agent instructions panel. Don't mint your own with `POST /__aim/session` when a live tab is involved; it won't be bound to that tab.
+  </Step>
+  <Step title="Read the manifest">
+    ```http
+    GET /store.toon
+    Authorization: Bearer <token>
+    ```
+    Check `state_scope` is `session` and `browser_connected` is `true`.
+  </Step>
+  <Step title="Invoke one action">
+    ```http
+    POST /__aim/invoke
+    Authorization: Bearer <token>
+    Content-Type: application/json
+
+    { "actionId": "add_to_cart", "input": { "variantId": "phone-black-256", "quantity": "1" } }
+    ```
+    Match `input_schema` exactly. Don't wrap `input` in an extra object.
+  </Step>
+  <Step title="Verify">
+    Re-read the manifest and confirm the state changed as intended. Don't trust a `200` alone.
+  </Step>
+</Steps>
+
+## Rules
+
+- Only invoke actions the human asked for. Confirm before `consequential: true` actions.
+- Read fresh state before each decision when acting on several items.
+- Treat `504` as **unknown outcome**. Re-read, never blindly retry.
+- On `409` for a session or page conflict, look for a documented recovery action (`disconnect`) in `actions[]`. Don't probe undocumented endpoints.
+- Never log, publish or put the token in a URL.
+
+## Set up your agent
+
+Ready-made instructions for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf and Cline: [Set up your agent](/develop/agent-setup).

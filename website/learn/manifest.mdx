@@ -1,0 +1,64 @@
+---
+title: "The manifest (AIM)"
+description: "What an Agent Interface Manifest contains and how agents should read it."
+---
+
+Each agent-enabled page publishes an **Agent Interface Manifest (AIM)** at `<page>.json` and `<page>.toon`. It answers two questions: *what does this page currently show?* and *what can I do here?*
+
+## Example
+
+```json
+{
+  "protocol": "AIP",
+  "version": "0.1-demo",
+  "page": "/control-panel",
+  "sitemap": "https://example.com/sitemap.toon",
+  "state_scope": "session",
+  "browser_connected": true,
+  "invoke_url": "https://example.com/__aim/invoke",
+  "invoke_method": "POST",
+  "invoke_example": { "actionId": "approve_request", "input": "req-3" },
+  "state": {
+    "authenticated": true,
+    "view": "control-panel",
+    "requests": [{ "id": "req-3", "amount": 4200, "status": "pending" }]
+  },
+  "actions": [
+    {
+      "id": "approve_request",
+      "description": "Approve one pending request",
+      "input_schema": {
+        "type": "string",
+        "description": "The request ID itself; do not wrap it in an object",
+        "minLength": 1
+      },
+      "input_example": "req-3",
+      "consequential": true
+    }
+  ]
+}
+```
+
+## State
+
+`state` is whatever the page chose to publish: plain JSON, keyed by name. Pages decide what's useful to an agent and what stays private. Passwords are never published.
+
+## Actions
+
+Each action has:
+
+- `id`: the name you pass as `actionId`.
+- `description`: what it does, written for a model.
+- `input_schema`: the exact shape of `input`. Either a string, or a flat object of string fields.
+- `input_example`: a concrete valid input. When in doubt, copy its shape.
+- `consequential`: `true` if the action changes something that matters (money, orders, approvals). Agents should confirm with the user before invoking these.
+
+<Warning>
+  Pass `input` exactly as the schema says. If the schema is a string, send `"input": "req-3"`, not `"input": {"id": "req-3"}`.
+</Warning>
+
+## Public vs session manifests
+
+Without a token you get `state_scope: "public_schema_only"`: the action catalog with empty `state`. It never contains another visitor's data. With a valid session token you get `state_scope: "session"` and that session's live state and registered actions. See [Sessions & auth](/learn/sessions).
+
+Full field reference: [Manifest schema](/specification/manifest-schema).

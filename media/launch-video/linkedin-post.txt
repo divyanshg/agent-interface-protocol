@@ -1,0 +1,11 @@
+Today, AI agents use websites by looking at screenshots and guessing where to click.
+
+I'm working on a simpler idea. Let the website tell the agent what's on the page and what it can do.
+
+The agent reads that, asks for an action, and the page does it, right in your browser while you watch.
+
+I'm calling it AIP, the Agent Interface Protocol. It's an early idea, not ready to use yet.
+
+What would you want it to do?
+
+#AIAgents #AgenticAI #ArtificialIntelligence

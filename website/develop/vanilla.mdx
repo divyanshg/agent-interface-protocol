@@ -1,0 +1,55 @@
+---
+title: "Plain HTML / vanilla JS"
+description: "Use AIP without React."
+---
+
+`agent-interface-protocol/vanilla` is the framework-free equivalent of `AgentInterfaceProvider`. It shares the same registry, so state and actions behave identically.
+
+```ts
+import { registry, startAgentInterface } from "agent-interface-protocol/vanilla";
+
+registry.setState("cart", cart);
+
+registry.registerAction(
+  {
+    id: "add_to_cart",
+    description: "Add a product variant to the cart",
+    input_schema: {
+      type: "object",
+      description: "Variant and quantity",
+      properties: {
+        variantId: { type: "string", description: "Variant ID from state.catalog" },
+        quantity: { type: "string", description: "Whole number as a string" },
+      },
+      required: ["variantId", "quantity"],
+      additionalProperties: false,
+    },
+    input_example: { variantId: "phone-black-256", quantity: "1" },
+    consequential: false,
+  },
+  ({ variantId, quantity }) => addToCart(variantId, Number(quantity)),
+);
+
+const { stop } = startAgentInterface({
+  mount: "#agent-panel",      // omit to stay headless
+  pages: ["/store"],          // omit to run on every page
+  instructions: "Do not place orders without asking.",
+});
+```
+
+## Options
+
+<ParamField path="mount" type="Element | string">
+  Where to render the built-in status and instructions widget. Omit to render nothing.
+</ParamField>
+<ParamField path="pages" type="string[]">
+  Only connect on these pathnames.
+</ParamField>
+<ParamField path="instructions" type="string">
+  Extra text appended to the agent instructions the page displays.
+</ParamField>
+<ParamField path="onSessionReady" type="() => Promise<unknown>">
+  Called once the session exists, before the first sync.
+</ParamField>
+
+Call `registry.setState` again whenever your data changes, and `stop()` to disconnect.

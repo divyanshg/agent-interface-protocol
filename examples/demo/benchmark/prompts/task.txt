@@ -1,0 +1,15 @@
+Go to {{STORE_URL}} and do my shopping for a work-from-home desk setup. My budget is $1,600 total.
+
+Put these in the cart:
+1. The Everyday Laptop, starting with its largest storage option.
+2. One 27-inch monitor.
+3. A mechanical keyboard with brown switches.
+4. A white wireless mouse.
+5. Two braided USB-C cables.
+6. Quiet Headphones in blue. If blue is out of stock, add the highest-rated audio product under $100 instead, in black.
+
+Then prepare checkout and review the total. If it's over $1,600, downgrade the laptop to the next smaller storage option (swap it in the cart, don't add a second laptop) and prepare checkout again. Don't change anything else.
+
+Place the order only if the final checkout total is $1,600 or less. When you're done, tell me the order ID, every item with its quantity and price, the final total, and any substitutions you made and why.
+
+Bearer 7fee8962-2161-4ec2-bce4-3ebb98e27167

@@ -1,0 +1,82 @@
+---
+title: "What is the Agent Interface Protocol (AIP)?"
+sidebarTitle: "What is AIP?"
+description: "An open protocol that lets websites tell AI agents what they can see and do."
+---
+
+AIP (Agent Interface Protocol) is an open protocol that lets a website describe its **state** and **actions** to AI agents in a machine-readable manifest.
+
+Today, an agent that wants to use a website has to drive a browser: take screenshots, guess which button is which, click, and hope the layout didn't change. AIP replaces that with a contract. The page publishes an **Agent Interface Manifest (AIM)** listing what it currently shows and which actions it accepts, each with an input schema. The agent reads the manifest and invokes actions over plain HTTP.
+
+Think of AIP like an API that a web page grows automatically: the same handlers that power the buttons a human clicks also power the actions an agent invokes.
+
+<Frame caption="An agent approves a request through AIP: discover, read, act.">
+  <video
+    controls
+    playsInline
+    preload="metadata"
+    poster="/videos/aip-explainer.jpg"
+    src="/videos/aip-explainer.mp4"
+    aria-label="AIP explainer video"
+    style={{ width: "100%", maxWidth: "640px", margin: "0 auto", display: "block", borderRadius: "12px" }}
+  />
+</Frame>
+
+<Note>
+  AIP is at version `0.1-demo`. The reference implementation is a prototype, not a production authorization system. See [Security](/security) before using real data.
+</Note>
+
+## What can AIP enable?
+
+- An agent approves or rejects items in an admin queue by calling `approve_request` with an ID instead of hunting for the right row on screen.
+- An agent searches a store, adds a product variant to a cart and prepares checkout, then tells you the total without placing the order.
+- A human keeps the page open and watches every change happen live, because actions run in their own browser tab.
+
+## Why does AIP matter?
+
+- **Website builders**: expose what agents can do with a few hooks around code you already have. No separate agent API to maintain.
+- **Agents**: get exact state and typed actions instead of pixels. Fewer turns, fewer tokens, fewer mis-clicks. See the [benchmark](/community/benchmarks).
+- **End users**: delegate tasks on the sites they already use, with the page as the visible source of truth.
+
+## How it looks to an agent
+
+```bash
+# 1. Discover
+curl https://example.com/.well-known/agent-interface
+
+# 2. Read the page manifest (state + actions)
+curl https://example.com/store.toon -H "Authorization: Bearer $TOKEN"
+
+# 3. Invoke an action
+curl https://example.com/__aim/invoke \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"actionId":"add_to_cart","input":{"variantId":"phone-black-256","quantity":"1"}}'
+```
+
+## Start building
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Run the demo and let an agent drive it in five minutes
+  </Card>
+  <Card title="Add AIP to a React app" icon="react" href="/develop/react">
+    Expose state and actions with two hooks
+  </Card>
+  <Card title="Plain HTML / vanilla JS" icon="code" href="/develop/vanilla">
+    No framework required
+  </Card>
+  <Card title="Build an agent client" icon="robot" href="/develop/agent-client">
+    Discover, read, invoke and verify
+  </Card>
+</CardGroup>
+
+## Learn more
+
+<CardGroup cols={2}>
+  <Card title="Architecture" icon="sitemap" href="/learn/architecture">
+    How the page, the bridge and the agent fit together
+  </Card>
+  <Card title="Security" icon="lock" href="/security">
+    Tokens, consequential actions and unknown outcomes
+  </Card>
+</CardGroup>
