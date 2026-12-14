@@ -3,7 +3,7 @@ title: "Add AIP to a React app"
 description: "Publish state and register actions with hooks."
 ---
 
-The library is the `agent-interface-protocol` package in [`packages/aip`](https://github.com/divyansh-avyukt/agent-interface-protocol/tree/main/packages/aip). The React bindings need nothing beyond React.
+The library is the `agent-interface-protocol` package in [`packages/aip`](https://github.com/divyanshg/agent-interface-protocol/tree/main/packages/aip). The React bindings need nothing beyond React.
 
 <Note>
   The package isn't published to npm yet. Until it is, add the repo as a workspace or copy `packages/aip` into your project.
@@ -128,6 +128,6 @@ export default defineConfig({
 });
 ```
 
-`createBridge(storage, waitMs, publicActions, page, pages)`: `publicActions` is the catalog agents see without a session, and `pages` lists every AIP page on the site. The demo's [`server/application.ts`](https://github.com/divyansh-avyukt/agent-interface-protocol/tree/main/examples/demo/server/application.ts) shows a fuller setup with login and two pages.
+`createBridge(storage, waitMs, publicActions, page, pages)`: `publicActions` is the catalog agents see without a session, and `pages` lists every AIP page on the site. The demo's [`server/application.ts`](https://github.com/divyanshg/agent-interface-protocol/tree/main/examples/demo/server/application.ts) shows a fuller setup with login and two pages.
 
 For production hosting, see [Deploy](/develop/deploy).

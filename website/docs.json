@@ -11,7 +11,7 @@
   "favicon": "/favicon.svg",
   "navbar": {
     "links": [
-      { "label": "GitHub", "href": "https://github.com/divyansh-avyukt/agent-interface-protocol" }
+      { "label": "GitHub", "href": "https://github.com/divyanshg/agent-interface-protocol" }
     ]
   },
   "navigation": {
@@ -44,7 +44,7 @@
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/divyansh-avyukt/agent-interface-protocol"
+      "github": "https://github.com/divyanshg/agent-interface-protocol"
     }
   }
 }
